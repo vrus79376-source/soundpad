@@ -1,0 +1,20 @@
+name: Build
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build
+        run: dotnet build TinySoundpad.csproj -c Release -o out
+
+      - name: Upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: TinySoundpad
+          path: out
